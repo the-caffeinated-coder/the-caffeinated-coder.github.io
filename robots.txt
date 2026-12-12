@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://the-caffeinated-coder.github.io/sitemap.xml

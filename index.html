@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Caffeinated Coder · open-source games and Android projects</title>
+<meta name="description" content="Free, open-source browser games and Android hacking: Caffeine Commando, a retro first-person shooter; Caffeine Scramble, a coffee-catching arcade game; and a DIY AOSP phone project. No ads, no trackers, no accounts.">
+<link rel="canonical" href="https://the-caffeinated-coder.github.io/">
+<meta name="theme-color" content="#0f1114">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Caffeinated Coder">
+<meta property="og:title" content="The Caffeinated Coder">
+<meta property="og:description" content="Open-source games you play in the browser, and a phone built from the firmware up. No ads, no trackers, no accounts.">
+<meta property="og:url" content="https://the-caffeinated-coder.github.io/">
+<meta property="og:image" content="https://the-caffeinated-coder.github.io/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="img/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<!-- MIT License · the page's font is Press Start 2P (SIL OFL 1.1, fonts/OFL-PressStart2P.txt). Loads nothing from other sites. -->
+<style>
+@font-face{font-family:'PS2P';src:url('fonts/press-start-2p-latin-400-normal.woff2') format('woff2');font-display:swap}
+:root{--bg:#0f1114;--bg2:#15181d;--steel:#1a1d22;--steel2:#2d323a;--edge:#4a515c;--ink:#ece6d8;--dim:#9aa3ad;--amber:#ffd23a;--cream:#ecc285;--cyan:#3fd0e4;--green:#4ccc68;--red:#ff5a4a;--px:'PS2P',ui-monospace,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,Ubuntu,'Noto Sans',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--cyan)}
+a:hover{color:var(--amber)}
+img.px{image-rendering:pixelated}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.hazard{height:10px;background:repeating-linear-gradient(-45deg,#dca100 0 12px,#0f1114 12px 24px)}
+header{border-bottom:2px solid #000;background:var(--bg2)}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:14px 0}
+nav .mark{font:normal 12px var(--px);color:var(--amber);text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
+nav a{color:var(--dim);text-decoration:none;font-size:15px}
+nav a:hover{color:var(--ink)}
+.cup{width:22px;height:22px;flex:none}
+h1,h2,h3{font-family:var(--px);font-weight:400;line-height:1.35;margin:0}
+h1{font-size:clamp(22px,4.4vw,40px);color:var(--amber);text-shadow:4px 4px 0 #3f2816,8px 8px 0 #000;letter-spacing:1px}
+h2{font-size:18px;color:var(--amber);margin-bottom:18px}
+h3{font-size:14px;color:var(--ink)}
+.hero{padding:56px 0 44px}
+.hero p{max-width:62ch;font-size:18px;color:#d5cfc2;margin:22px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chips span{font:normal 10px var(--px);color:var(--cream);border:2px solid #000;box-shadow:inset 0 0 0 2px var(--steel2);background:var(--steel);padding:9px 11px}
+section{padding:40px 0}
+section.alt{background:var(--bg2);border-block:2px solid #000}
+.lead{color:var(--dim);margin:-6px 0 22px;max-width:70ch}
+.games{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px}
+.card{background:var(--steel);border:2px solid #000;box-shadow:inset 0 0 0 2px var(--steel2);display:flex;flex-direction:column;min-width:0}
+.card .pic{display:block;border-bottom:2px solid #000;background:#000;position:relative;overflow:hidden;text-decoration:none}
+.card .pic img{display:block;width:100%;height:auto}
+.card .pic .tag{position:absolute;left:12px;top:12px;font:normal 10px var(--px);color:#1c120b;background:var(--amber);padding:7px 9px;border:2px solid #000}
+.card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card p{margin:0;color:#d5cfc2}
+.card ul{margin:0;padding-left:18px;color:var(--dim);font-size:15px}
+.card ul li{margin:2px 0}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}
+.btn{font:normal 11px var(--px);text-decoration:none;color:var(--ink);background:#15181d;border:2px solid #000;box-shadow:inset -2px -2px 0 #2d323a,inset 2px 2px 0 #4a515c;padding:12px 14px;display:inline-block}
+.btn:hover,.btn:focus-visible{background:#3f2816;color:var(--amber);outline:none}
+.btn.go{background:var(--amber);color:#1c120b;box-shadow:inset -2px -2px 0 #a87200,inset 2px 2px 0 #ffe58a}
+.btn.go:hover,.btn.go:focus-visible{background:#ffe07a;color:#1c120b}
+.scramble .pic{background:#0d1018;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end}
+.scramble .pic img.shot{width:100%;max-width:240px;justify-self:end}
+.scramble .pic .side{align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:20px 18px;min-width:0}
+.scramble .pic .side img{width:72px;height:72px;border-radius:16px}
+.scramble .pic .side b{font:normal 10px/1.8 var(--px);color:var(--cream)}
+.phone{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:20px;align-items:start}
+.term{background:#07080a;border:2px solid #000;box-shadow:inset 0 0 0 2px #22262d;padding:16px 18px;font:14px/1.75 ui-monospace,'DejaVu Sans Mono',Menlo,Consolas,monospace;color:#a6ffb5;overflow-x:auto;white-space:pre;margin:0}
+.term .c{color:#5c6470}
+.term .p{color:var(--amber)}
+.bugs{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:4px 0 0;font-size:15px}
+.bugs dt{font:normal 11px/1.9 var(--px);color:var(--amber)}
+.bugs dd{margin:0;color:#d5cfc2}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.why div{border:2px dashed var(--edge);padding:16px}
+.why b{display:block;font:normal 11px/1.6 var(--px);color:var(--cream);margin-bottom:8px}
+.why span{color:var(--dim);font-size:15px}
+footer{padding:26px 0 30px;color:var(--dim);font-size:14px;border-top:2px solid #000;background:var(--bg2)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:baseline}
+footer .mark{font:normal 11px var(--px);color:var(--amber);margin-right:auto}
+@media(max-width:900px){.games,.phone{grid-template-columns:minmax(0,1fr)}.why{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.hero{padding:36px 0 28px}.hero p{font-size:16px}nav .mark span{display:none}.scramble .pic{grid-template-columns:minmax(0,1fr)}.scramble .pic .side{flex-direction:row;align-items:center;padding:14px 16px}.scramble .pic img.shot{max-width:none}.term{font-size:12.5px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="hazard"></div>
+<header>
+  <nav class="wrap" aria-label="Sections">
+    <a class="mark" href="#top"><svg class="cup" viewBox="0 0 11 11" shape-rendering="crispEdges" aria-hidden="true"><path fill="#ecc285" d="M1 4h7v5H2v-1H1z"/><path fill="#3f2816" d="M2 4h5v1H2z"/><path fill="#ecc285" d="M8 5h2v3H8V7h1V6H8z"/><path fill="#9aa3ad" d="M3 1h1v2H3zM5 0h1v3H5z"/><path fill="#0f1114" d="M1 9h7v1H1z"/></svg><span>THE CAFFEINATED CODER</span></a>
+    <a href="#games">Games</a><a href="#phone">Phone</a><a href="#why">Why</a>
+    <a href="https://github.com/the-caffeinated-coder">GitHub</a>
+  </nav>
+</header>
+
+<main id="top">
+<div class="wrap hero">
+  <h1>THE CAFFEINATED<br>CODER</h1>
+  <p>Open-source games you can play right here in the browser, and a phone being built from the firmware up. Everything on this page is free, runs without an account, and has its source on GitHub.</p>
+  <div class="chips"><span>NO ADS</span><span>NO TRACKERS</span><span>NO ACCOUNTS</span><span>OPEN SOURCE</span></div>
+</div>
+
+<section id="games" class="alt">
+  <div class="wrap">
+    <h2>Games</h2>
+    <p class="lead">Both run in any modern browser, on a desktop or a phone. Nothing to install.</p>
+    <div class="games">
+      <article class="card">
+        <a class="pic" href="/caffeine-commando/"><img class="px" src="img/commando.png" alt="Caffeine Commando: Race Condition twins, cyan and amber stopwatches, firing a packet in front of the glowing network core" width="569" height="320"><span class="tag">NEW · LEVEL 4</span></a>
+        <div class="body">
+          <h3>Caffeine Commando</h3>
+          <p>A retro first-person shooter in the style of the 90s classics: real 3D levels, pixel textures and flat sprite enemies. You're on the night shift in a data centre full of bugs, armed with a pistol and whatever the break room left behind.</p>
+          <ul>
+            <li>Episode 1: Night Shift. Levels 1 to 4 of 5 are playable: the Loading Dock, the Server Hall, the Cooling Plant and the Network Core.</li>
+            <li>All four weapons: the Single Shot, the French Press, The Grinder and Dark Roast.</li>
+            <li>Every texture, sprite and sound is generated in code. No image or audio files.</li>
+          </ul>
+          <div class="acts"><a class="btn go" href="/caffeine-commando/">PLAY</a><a class="btn" href="https://github.com/the-caffeinated-coder/caffeine-commando">SOURCE</a></div>
+        </div>
+      </article>
+      <article class="card scramble">
+        <a class="pic" href="/caffeine-scramble/"><span class="side"><img src="img/scramble-icon.png" alt="" width="72" height="72"><b>CATCH THE COFFEE.<br>DODGE THE BUGS.</b></span><img class="shot" src="img/scramble.jpg" alt="Caffeine Scramble: a mug catching falling coffee while bugs drop past" width="400" height="481"></a>
+        <div class="body">
+          <h3>Caffeine Scramble</h3>
+          <p>Prod is on fire and you're running on fumes. Slide your mug under the falling coffee, dodge the bugs and the fires, and chain catches for a multiplier.</p>
+          <ul>
+            <li>Plays in the browser, or as an Android app with no network permission.</li>
+            <li>One self-contained file, zero dependencies.</li>
+          </ul>
+          <div class="acts"><a class="btn go" href="/caffeine-scramble/">PLAY</a><a class="btn" href="https://github.com/the-caffeinated-coder/caffeine-scramble/releases/latest">ANDROID</a><a class="btn" href="https://github.com/the-caffeinated-coder/caffeine-scramble">SOURCE</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="phone">
+  <div class="wrap">
+    <h2>A phone, owned down to the firmware</h2>
+    <p class="lead">The goal is a daily-driver phone built on a Radxa ROCK 5B board with a Quectel EC25-AF LTE modem, running mainline-kernel AOSP 15. It brings back the parts modern phones dropped: a headphone jack, a swappable battery, microSD and a physical SIM, with real VoLTE calls on a US carrier.</p>
+    <div class="phone">
+      <article class="card">
+        <div class="body">
+          <h3>Android's telephony stack, traced end to end</h3>
+          <p>While the board is out of stock, the work runs on Cuttlefish, Google's virtual Android device: build AOSP, boot it, and follow calls and texts from the framework down to the simulated modem's AT commands. Most of that path carries over to the real hardware.</p>
+          <p>Two Cuttlefish phones on one host haven't been able to call or text each other since 2021. A small bridge fixes that without patching anything, and tracing calls through it turned up four upstream bugs:</p>
+          <dl class="bugs">
+            <dt>A</dt><dd>The modem simulator dials a socket name that a 2021 change stopped using.</dd>
+            <dt>B</dt><dd>Every outgoing voice call is reported as a data call.</dd>
+            <dt>C</dt><dd>Mute handling in the guest RIL tests its result the wrong way round.</dd>
+            <dt>D</dt><dd>AOSP Messaging is missing two permissions, so texts arrive with no notification.</dd>
+          </dl>
+          <div class="acts"><a class="btn go" href="https://github.com/the-caffeinated-coder/aosp-phone/blob/main/FINDINGS.md">READ THE FINDINGS</a><a class="btn" href="https://github.com/the-caffeinated-coder/aosp-phone">SOURCE</a></div>
+        </div>
+      </article>
+      <pre class="term" aria-label="Trying the two-phone bridge"><span class="c"># two virtual phones, one host</span>
+<span class="p">$</span> launch_cvd --num_instances=2
+<span class="c"># wait for two VIRTUAL_DEVICE_BOOT_COMPLETED</span>
+
+<span class="c"># second terminal: the bridge</span>
+<span class="p">$</span> python3 scripts/cf-remote-call-bridge.py
+
+<span class="c"># phone 1 dials or texts 6521,</span>
+<span class="c"># phone 2 dials or texts 6520.</span>
+<span class="c"># Python 3, no dependencies.</span></pre>
+    </div>
+  </div>
+</section>
+
+<section id="why" class="alt">
+  <div class="wrap">
+    <h2>Why it's built this way</h2>
+    <div class="why">
+      <div><b>YOU OWN WHAT YOU RUN</b><span>No accounts, no subscriptions, no phoning home. The Android app doesn't even ask for network access.</span></div>
+      <div><b>NOTHING HIDDEN</b><span>All the source is public: the games under MIT, the phone work under Apache 2.0 with its write-ups under CC BY 4.0.</span></div>
+      <div><b>LIGHT ON PURPOSE</b><span>Minimal dependencies and no build steps where none are needed. These pages load nothing from anywhere else.</span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="mark">THE CAFFEINATED CODER</span>
+    <span><a href="https://github.com/the-caffeinated-coder">github.com/the-caffeinated-coder</a></span>
+    <span>No cookies, no analytics.</span>
+    <span><a href="https://github.com/the-caffeinated-coder/the-caffeinated-coder.github.io">Page source</a> · <a href="fonts/OFL-PressStart2P.txt">Press Start 2P</a> font</span>
+  </div>
+</footer>
+<div class="hazard"></div>
+</body>
+</html>
