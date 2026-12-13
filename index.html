@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Caffeinated Coder · open-source games and Android projects</title>
-<meta name="description" content="Free, open-source browser games and Android hacking: Caffeine Commando, a retro first-person shooter; Caffeine Scramble, a coffee-catching arcade game; and a DIY AOSP phone project. No ads, no trackers, no accounts.">
+<meta name="description" content="Free, open-source browser games and Android hacking: Caffeine Commando, a retro first-person shooter; Caffeine Scramble, a coffee-catching arcade game; Freedoom, playable in the browser; and a DIY AOSP phone project. No ads, no trackers, no accounts.">
 <link rel="canonical" href="https://the-caffeinated-coder.github.io/">
 <meta name="theme-color" content="#0f1114">
 <meta property="og:type" content="website">
@@ -67,6 +67,9 @@ section.alt{background:var(--bg2);border-block:2px solid #000}
 .scramble .pic .side{align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:20px 18px;min-width:0}
 .scramble .pic .side img{width:72px;height:72px;border-radius:16px}
 .scramble .pic .side b{font:normal 10px/1.8 var(--px);color:var(--cream)}
+.card.wide{grid-column:1/-1;flex-direction:row}
+.card.wide .pic{flex:0 0 44%;border-bottom:0;border-right:2px solid #000}
+.card.wide .pic img{height:100%;object-fit:cover}
 .phone{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:20px;align-items:start}
 .term{background:#07080a;border:2px solid #000;box-shadow:inset 0 0 0 2px #22262d;padding:16px 18px;font:14px/1.75 ui-monospace,'DejaVu Sans Mono',Menlo,Consolas,monospace;color:#a6ffb5;overflow-x:auto;white-space:pre;margin:0}
 .term .c{color:#5c6470}
@@ -81,7 +84,7 @@ section.alt{background:var(--bg2);border-block:2px solid #000}
 footer{padding:26px 0 30px;color:var(--dim);font-size:14px;border-top:2px solid #000;background:var(--bg2)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:baseline}
 footer .mark{font:normal 11px var(--px);color:var(--amber);margin-right:auto}
-@media(max-width:900px){.games,.phone{grid-template-columns:minmax(0,1fr)}.why{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.games,.phone{grid-template-columns:minmax(0,1fr)}.card.wide{flex-direction:column}.card.wide .pic{flex:none;border-right:0;border-bottom:2px solid #000}.why{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.hero{padding:36px 0 28px}.hero p{font-size:16px}nav .mark span{display:none}.scramble .pic{grid-template-columns:minmax(0,1fr)}.scramble .pic .side{flex-direction:row;align-items:center;padding:14px 16px}.scramble .pic img.shot{max-width:none}.term{font-size:12.5px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -106,7 +109,7 @@ footer .mark{font:normal 11px var(--px);color:var(--amber);margin-right:auto}
 <section id="games" class="alt">
   <div class="wrap">
     <h2>Games</h2>
-    <p class="lead">Both run in any modern browser, on a desktop or a phone. Nothing to install.</p>
+    <p class="lead">All three run in any modern browser, on a desktop or a phone. Nothing to install.</p>
     <div class="games">
       <article class="card">
         <a class="pic" href="/caffeine-commando/"><img class="px" src="img/commando.png" alt="Caffeine Commando: the Code Breaker, a very tall butcher with a cracked monitor for a head, raises his cleaver on his dais in the Cold Storage arena" width="569" height="320"><span class="tag">NEW · LEVEL 5</span></a>
@@ -131,6 +134,19 @@ footer .mark{font:normal 11px var(--px);color:var(--amber);margin-right:auto}
             <li>One self-contained file, zero dependencies.</li>
           </ul>
           <div class="acts"><a class="btn go" href="/caffeine-scramble/">PLAY</a><a class="btn" href="https://github.com/the-caffeinated-coder/caffeine-scramble/releases/latest">ANDROID</a><a class="btn" href="https://github.com/the-caffeinated-coder/caffeine-scramble">SOURCE</a></div>
+        </div>
+      </article>
+      <article class="card wide">
+        <a class="pic" href="/freedoom-web/"><img class="px" src="img/freedoom.jpg" alt="Freedoom Phase 1: a hangar with hazard-striped floors and server shelving, the pistol raised" width="640" height="480"><span class="tag">NEW</span></a>
+        <div class="body">
+          <h3>Freedoom</h3>
+          <p>The Freedoom project's free, open-source campaigns for the classic Doom engine, running right here in the browser. Two complete games, and room for your own copy of the originals.</p>
+          <ul>
+            <li>Phase 1 (four episodes) and Phase 2 (32 maps), or load your own Doom or Doom II WAD. It never leaves your device.</li>
+            <li>Chocolate Doom compiled to WebAssembly, with its FM synth music, touch controls and saved games.</li>
+            <li>About 11 MB the first time, and your browser keeps it for next time.</li>
+          </ul>
+          <div class="acts"><a class="btn go" href="/freedoom-web/">PLAY</a><a class="btn" href="https://github.com/the-caffeinated-coder/freedoom-web">SOURCE</a></div>
         </div>
       </article>
     </div>
@@ -175,7 +191,7 @@ footer .mark{font:normal 11px var(--px);color:var(--amber);margin-right:auto}
     <h2>Why it's built this way</h2>
     <div class="why">
       <div><b>YOU OWN WHAT YOU RUN</b><span>No accounts, no subscriptions, no phoning home. The Android app doesn't even ask for network access.</span></div>
-      <div><b>NOTHING HIDDEN</b><span>All the source is public: the games under MIT, the phone work under Apache 2.0 with its write-ups under CC BY 4.0.</span></div>
+      <div><b>NOTHING HIDDEN</b><span>All the source is public: our own games under MIT, the Freedoom port under the GPL, the phone work under Apache 2.0 with its write-ups under CC BY 4.0.</span></div>
       <div><b>LIGHT ON PURPOSE</b><span>Minimal dependencies and no build steps where none are needed. These pages load nothing from anywhere else.</span></div>
     </div>
   </div>
