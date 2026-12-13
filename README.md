@@ -10,6 +10,7 @@ It links the projects, each of which publishes its own page under this address:
 |---|---|---|
 | Caffeine Commando, a retro first-person shooter | [/caffeine-commando/](https://the-caffeinated-coder.github.io/caffeine-commando/) | [caffeine-commando](https://github.com/the-caffeinated-coder/caffeine-commando) |
 | Caffeine Scramble, a coffee-catching arcade game | [/caffeine-scramble/](https://the-caffeinated-coder.github.io/caffeine-scramble/) | [caffeine-scramble](https://github.com/the-caffeinated-coder/caffeine-scramble) |
+| Freedoom, Phase 1 and 2 in the browser (Chocolate Doom in WebAssembly) | [/freedoom-web/](https://the-caffeinated-coder.github.io/freedoom-web/) | [freedoom-web](https://github.com/the-caffeinated-coder/freedoom-web) |
 | aosp-phone, Android telephony on Cuttlefish | [FINDINGS.md](https://github.com/the-caffeinated-coder/aosp-phone/blob/main/FINDINGS.md) | [aosp-phone](https://github.com/the-caffeinated-coder/aosp-phone) |
 
 Plain HTML and CSS, no build step, no scripts, and nothing loaded from other sites. GitHub Pages serves it straight from `main`. To preview locally: `python3 -m http.server 8000`, then open http://localhost:8000.
